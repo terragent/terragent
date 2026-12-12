@@ -119,16 +119,7 @@ The script checks the connection, lists the networks you can use and registers y
 | [terragent/sdk](https://github.com/terragent/sdk)               | Source of the official TypeScript SDK, as published to npm. Apache-2.0.                                                |
 | [terragent/sdk-python](https://github.com/terragent/sdk-python) | Source of the official Python SDK, as published to PyPI. Apache-2.0.                                                   |
 | [terragent/mcp](https://github.com/terragent/mcp)               | Source of the official MCP server, as published to npm. It gives an AI assistant tools to propose actions. Apache-2.0. |
-| terragent/platform                                              | The platform: web app, API on Cloudflare Workers and the deterministic control plane. Private.                         |
-
-## Architecture
-
-| Layer      | Technology                             |
-| ---------- | -------------------------------------- |
-| Repository | TypeScript monorepo on pnpm workspaces |
-| Web app    | React                                  |
-| API        | Cloudflare Workers                     |
-| Database   | Neon serverless PostgreSQL             |
+| terragent/platform                                              | The platform: the website, the app, the API and the deterministic control plane. Private.                              |
 
 ## Company
 
