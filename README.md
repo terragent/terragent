@@ -14,6 +14,7 @@
   <a href="https://terragent.tech/pricing">Pricing</a> ·
   <a href="https://status.terragent.tech">Status</a> ·
   <a href="https://www.npmjs.com/package/@terragent/sdk">npm</a> ·
+  <a href="https://pypi.org/project/terragent/">PyPI</a> ·
   <a href="https://x.com/terragentreal">X</a>
 </p>
 
@@ -70,17 +71,18 @@ The policy engine and the Risk Guardian can each stop an action, and neither can
 
 ## What is live
 
-| Item           | Today                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Website        | [terragent.tech](https://terragent.tech)                                                                                                          |
-| App            | [terragent.tech/app](https://terragent.tech/app/): wallet connection, agents, mandates, approval inbox, activity and billing                      |
-| Networks       | Ethereum, Base, BNB Smart Chain, Arbitrum One, Polygon PoS, OP Mainnet and Avalanche C-Chain, each with its test network                          |
-| Developer API  | Projects, scoped API keys, agent registration and proposals. See [terragent.tech/developers](https://terragent.tech/developers)                   |
-| TypeScript SDK | [`@terragent/sdk`](https://www.npmjs.com/package/@terragent/sdk) on npm, source in [terragent/sdk](https://github.com/terragent/sdk) (Apache-2.0) |
-| Plans          | Free, Pro at US$29 a month and Business at US$199 a month. See [terragent.tech/pricing](https://terragent.tech/pricing)                           |
-| Paying         | In USDT on TRON, BNB Smart Chain or Solana, or in bitcoin, from your own wallet                                                                   |
-| Service status | [status.terragent.tech](https://status.terragent.tech), measured                                                                                  |
-| Security audit | No third-party audit has been done. The limits of every control are stated at [terragent.tech/security](https://terragent.tech/security)          |
+| Item           | Today                                                                                                                                              |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Website        | [terragent.tech](https://terragent.tech)                                                                                                           |
+| App            | [terragent.tech/app](https://terragent.tech/app/): wallet connection, agents, mandates, approval inbox, activity and billing                       |
+| Networks       | Ethereum, Base, BNB Smart Chain, Arbitrum One, Polygon PoS, OP Mainnet and Avalanche C-Chain, each with its test network                           |
+| Developer API  | Projects, scoped API keys, agent registration and proposals. See [terragent.tech/developers](https://terragent.tech/developers)                    |
+| TypeScript SDK | [`@terragent/sdk`](https://www.npmjs.com/package/@terragent/sdk) on npm, source in [terragent/sdk](https://github.com/terragent/sdk) (Apache-2.0)  |
+| Python SDK     | [`terragent`](https://pypi.org/project/terragent/) on PyPI, source in [terragent/sdk-python](https://github.com/terragent/sdk-python) (Apache-2.0) |
+| Plans          | Free, Pro at US$29 a month and Business at US$199 a month. See [terragent.tech/pricing](https://terragent.tech/pricing)                            |
+| Paying         | In USDT on TRON, BNB Smart Chain or Solana, or in bitcoin, from your own wallet                                                                    |
+| Service status | [status.terragent.tech](https://status.terragent.tech), measured                                                                                   |
+| Security audit | No third-party audit has been done. The limits of every control are stated at [terragent.tech/security](https://terragent.tech/security)           |
 
 What is planned and what has shipped is kept at [terragent.tech/roadmap](https://terragent.tech/roadmap) and [terragent.tech/changelog](https://terragent.tech/changelog).
 
@@ -107,14 +109,15 @@ curl -O https://raw.githubusercontent.com/terragent/sdk/main/examples/quickstart
 TERRAGENT_API_KEY=your-key TERRAGENT_WALLET_ID=your-wallet-id node quickstart.mjs
 ```
 
-The script checks the connection, lists the networks you can use and registers your first agent. A key identifies your project; it can never approve or sign. The full guide, with proposals, errors and retries, is in the [SDK README](https://github.com/terragent/sdk#readme).
+The script checks the connection, lists the networks you can use and registers your first agent. In Python it is the same three lines with `pip install terragent` and [`quickstart.py`](https://github.com/terragent/sdk-python/blob/main/examples/quickstart.py). A key identifies your project; it can never approve or sign. The full guides, with proposals, errors and retries, are at [terragent.tech/developers](https://terragent.tech/developers) and in the [TypeScript](https://github.com/terragent/sdk#readme) and [Python](https://github.com/terragent/sdk-python#readme) READMEs.
 
 ## Repositories
 
-| Repository                                        | What it is                                                                                     |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [terragent/sdk](https://github.com/terragent/sdk) | Source of the official TypeScript SDK, as published to npm. Apache-2.0.                        |
-| terragent/platform                                | The platform: web app, API on Cloudflare Workers and the deterministic control plane. Private. |
+| Repository                                                      | What it is                                                                                     |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [terragent/sdk](https://github.com/terragent/sdk)               | Source of the official TypeScript SDK, as published to npm. Apache-2.0.                        |
+| [terragent/sdk-python](https://github.com/terragent/sdk-python) | Source of the official Python SDK, as published to PyPI. Apache-2.0.                           |
+| terragent/platform                                              | The platform: web app, API on Cloudflare Workers and the deterministic control plane. Private. |
 
 ## Architecture
 
