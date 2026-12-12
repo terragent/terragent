@@ -8,23 +8,33 @@
 </p>
 
 <p align="center">
-  <a href="https://terragent.tech">terragent.tech</a>
+  <a href="https://terragent.tech">Website</a> ·
+  <a href="https://terragent.tech/app/">App</a> ·
+  <a href="https://terragent.tech/developers">Developers</a> ·
+  <a href="https://terragent.tech/pricing">Pricing</a> ·
+  <a href="https://status.terragent.tech">Status</a> ·
+  <a href="https://www.npmjs.com/package/@terragent/sdk">npm</a> ·
+  <a href="https://x.com/terragentreal">X</a>
 </p>
 
 > [!IMPORTANT]
-> **Testnet preview, under active development.** The only supported network is the Base Sepolia testnet, with test assets that have no value. Nothing runs on mainnet, real-money features are disabled, and no third-party security audit has been done.
+> **Live on mainnet.** Terragent runs on seven EVM mainnets. An approved and signed action moves real funds, and blockchain transactions cannot be reversed. No third-party security audit has been done. Start on a test network, then with small amounts.
 
 ## Finance for the Age of AI Agents
 
-Terragent is a financial operating system in which users define enforceable mandates and AI agents can only propose actions inside them. A mandate is a structured set of limits on what an agent may do: which assets, what amounts, which destinations, and until when. An agent cannot approve or sign anything. Whether a proposal is allowed is decided by code, not by a model, and the user's own wallet signs.
+Terragent is a control layer between AI agents and a crypto wallet. Users define enforceable mandates, and AI agents can only propose actions inside them. A mandate is a structured set of limits on what an agent may do: which assets, what amounts, which destinations, and until when. An agent cannot approve or sign anything. Whether a proposal is allowed is decided by code, not by a model, and the user's own wallet signs.
+
+It is not a wallet, an exchange or a trading bot. It never holds funds or keys.
 
 Terragent is part of the Terra ecosystem.
+
+## The problem it solves
+
+An AI agent that can act on money needs access to it, and today that usually means giving the agent a private key or an unlimited approval. From then on the agent is the authority: one wrong instruction, one manipulated prompt or one bug can move everything in the wallet, and nothing records why. Terragent keeps the authority with the user and gives the agent only the right to propose.
 
 ## The core idea
 
 **Models propose. They never decide.**
-
-Authority is defined by the user and enforced deterministically. The platform is being built around five rules:
 
 1. **The user defines authority.** A mandate sets the limits, and an agent has no authority outside it.
 2. **Code enforces it.** A deterministic policy engine sits outside any language model and decides whether a proposed action is inside the mandate.
@@ -34,7 +44,7 @@ Authority is defined by the user and enforced deterministically. The platform is
 
 ## The control plane
 
-Every proposed action is designed to take the same path:
+Every proposed action takes the same path:
 
 ```text
   Mandate          The user defines what an agent may do.
@@ -58,19 +68,43 @@ Every proposed action is designed to take the same path:
 
 The policy engine and the Risk Guardian can each stop an action, and neither can overrule the other. If a check cannot be completed, the action does not go ahead.
 
-## Status
+## What is live
 
-| Item                       | Today                                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------------------- |
-| Stage                      | Testnet preview, under active development                                                 |
-| Website                    | [terragent.tech](https://terragent.tech), live as a testnet preview since 8 December 2026 |
-| Supported network          | Base Sepolia testnet only. Its test assets have no value.                                 |
-| Mainnet                    | Not supported. Nothing runs on mainnet.                                                   |
-| Real-money features        | Disabled                                                                                  |
-| Third-party security audit | None has been done                                                                        |
-| TypeScript SDK             | In development. Planned for npm as `@terragent/sdk`. Not published yet.                   |
+| Item           | Today                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Website        | [terragent.tech](https://terragent.tech)                                                                                                          |
+| App            | [terragent.tech/app](https://terragent.tech/app/): wallet connection, agents, mandates, approval inbox, activity and billing                      |
+| Networks       | Ethereum, Base, BNB Smart Chain, Arbitrum One, Polygon PoS, OP Mainnet and Avalanche C-Chain, each with its test network                          |
+| Developer API  | Projects, scoped API keys, agent registration and proposals. See [terragent.tech/developers](https://terragent.tech/developers)                   |
+| TypeScript SDK | [`@terragent/sdk`](https://www.npmjs.com/package/@terragent/sdk) on npm, source in [terragent/sdk](https://github.com/terragent/sdk) (Apache-2.0) |
+| Plans          | Free, Pro at US$29 a month and Business at US$199 a month. See [terragent.tech/pricing](https://terragent.tech/pricing)                           |
+| Paying         | In USDT on TRON, BNB Smart Chain or Solana, or in bitcoin, from your own wallet                                                                   |
+| Service status | [status.terragent.tech](https://status.terragent.tech), measured                                                                                  |
+| Security audit | No third-party audit has been done. The limits of every control are stated at [terragent.tech/security](https://terragent.tech/security)          |
 
-Every product capability described on this page is in development. None is presented as finished.
+What is planned and what has shipped is kept at [terragent.tech/roadmap](https://terragent.tech/roadmap) and [terragent.tech/changelog](https://terragent.tech/changelog).
+
+## Start building
+
+```sh
+npm install @terragent/sdk
+```
+
+```ts
+import { Terragent } from "@terragent/sdk";
+
+const client = new Terragent({ apiKey: process.env.TERRAGENT_API_KEY! });
+const meta = await client.meta(); // the networks and assets this deployment supports
+```
+
+Create a project and an API key in the app, register your agent, and propose actions. A key identifies your project; it can never approve or sign. The full guide is in the [SDK README](https://github.com/terragent/sdk#readme).
+
+## Repositories
+
+| Repository                                        | What it is                                                                                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [terragent/sdk](https://github.com/terragent/sdk) | Source of the official TypeScript SDK, as published to npm. Apache-2.0.                        |
+| terragent/platform                                | The platform: web app, API on Cloudflare Workers and the deterministic control plane. Private. |
 
 ## Architecture
 
@@ -81,6 +115,6 @@ Every product capability described on this page is in development. None is prese
 | API        | Cloudflare Workers                     |
 | Database   | Neon serverless PostgreSQL             |
 
-## Source code
+## Company
 
-The platform source code is private while Terragent is in preview.
+Terragent is operated by Eclivionex LLC, a limited liability company registered in the United States. Support: [terragent.tech/support](https://terragent.tech/support). To report a security issue, follow [terragent.tech/legal/security-disclosure](https://terragent.tech/legal/security-disclosure).
