@@ -84,20 +84,30 @@ The policy engine and the Risk Guardian can each stop an action, and neither can
 
 What is planned and what has shipped is kept at [terragent.tech/roadmap](https://terragent.tech/roadmap) and [terragent.tech/changelog](https://terragent.tech/changelog).
 
-## Start building
+## Use it online
+
+Nothing to install or host. Everything runs at [terragent.tech/app](https://terragent.tech/app/).
+
+1. **Sign in** with your wallet, Google or GitHub.
+2. **Link your wallet** under Wallets. Your keys stay in it; Terragent records only the address and the network.
+3. **Create an agent** under Agents: a Research Agent that gathers and summarises, or a Trading Agent that can only propose.
+4. **Write its mandate**: limits per action, per day and per week, the assets and addresses it may use, and an expiry. Until you confirm a mandate, the agent has no authority.
+5. **Approve what it proposes** under Approvals. You see the exact transaction and every check, then you sign it in your own wallet.
+6. **Follow the result** under Activity, with the reason whenever something was blocked.
+
+The Free plan covers 1 agent and 50 actions a month. Start on a test network such as Base Sepolia, then use small amounts on a mainnet.
+
+## Build your own agent
+
+About five minutes, with Node 20 or later. In the app, open Developer, create a project and an API key, and copy your wallet id from the Get started sample on that page. Then, in an empty folder:
 
 ```sh
 npm install @terragent/sdk
+curl -O https://raw.githubusercontent.com/terragent/sdk/main/examples/quickstart.mjs
+TERRAGENT_API_KEY=your-key TERRAGENT_WALLET_ID=your-wallet-id node quickstart.mjs
 ```
 
-```ts
-import { Terragent } from "@terragent/sdk";
-
-const client = new Terragent({ apiKey: process.env.TERRAGENT_API_KEY! });
-const meta = await client.meta(); // the networks and assets this deployment supports
-```
-
-Create a project and an API key in the app, register your agent, and propose actions. A key identifies your project; it can never approve or sign. The full guide is in the [SDK README](https://github.com/terragent/sdk#readme).
+The script checks the connection, lists the networks you can use and registers your first agent. A key identifies your project; it can never approve or sign. The full guide, with proposals, errors and retries, is in the [SDK README](https://github.com/terragent/sdk#readme).
 
 ## Repositories
 
